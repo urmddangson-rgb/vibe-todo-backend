@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>할일 목록</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <main class="app">
+        <h1 class="app__title">할일 목록</h1>
+        <section class="todo-input" aria-labelledby="todo-input-label">
+            <label id="todo-input-label" class="sr-only" for="todo-text">할일 입력</label>
+            <input id="todo-text" class="todo-input__field" type="text" placeholder="할 일을 입력하세요..." maxlength="200" />
+            <select id="priority" class="select">
+                <option value="normal" selected>중요도: 보통</option>
+                <option value="high">중요도: 높음</option>
+                <option value="low">중요도: 낮음</option>
+            </select>
+            <select id="urgency" class="select">
+                <option value="normal" selected>긴급성: 보통</option>
+                <option value="urgent">긴급성: 높음</option>
+                <option value="low">긴급성: 낮음</option>
+            </select>
+            <button id="add-btn" class="btn btn--primary" type="button">추가</button>
+        </section>
+        <section class="toolbar">
+            <div class="toolbar__left">
+                <span id="counter" class="counter">0개</span>
+            </div>
+            <div class="toolbar__right">
+                <select id="group-by" class="select">
+                    <option value="none" selected>그룹: 없음</option>
+                    <option value="priority">그룹: 중요도</option>
+                    <option value="urgency">그룹: 긴급성</option>
+                    <option value="both">그룹: 중요도×긴급성</option>
+                </select>
+                <button id="clear-all" class="btn btn--danger btn--ghost" type="button">전체 삭제</button>
+            </div>
+        </section>
+        <p id="status" class="status" aria-live="polite"></p>
+        <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
+
